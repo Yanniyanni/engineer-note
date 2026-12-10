@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Update/bump version when changing markup in _ogMarkup.ts, or fonts/config in [...slug].png.ts
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v4"; // v3: 加入中文字体（按需加载分片）
 
 // Cache directory, defaults to node_modules/.astro/og-images
 const CACHE_DIR = path.join(fileURLToPath(cacheDir), "og-images");

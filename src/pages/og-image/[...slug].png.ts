@@ -4,8 +4,10 @@ import sharp from "sharp";
 import RobotoMonoBold from "@/assets/roboto-mono-700.ttf";
 import RobotoMono from "@/assets/roboto-mono-regular.ttf";
 import { getAllPosts } from "@/data/post";
+import { siteConfig } from "@/site.config";
 import { getFormattedDate } from "@/utils/date";
 import { readCache, writeToCache } from "./_cacheUtil";
+import { getCjkFonts } from "./_cjkFonts";
 import { ogMarkup } from "./_ogMarkup";
 
 const ogOptions: SatoriOptions = {
@@ -41,7 +43,12 @@ export async function GET(context: APIContext) {
 			month: "long",
 			weekday: "long",
 		});
-		const svg = await satori(ogMarkup(title, postDate), ogOptions);
+		// 按需加入中文字体分片，修复中文标题/日期缺字
+		const text = `${title}${postDate}${siteConfig.title}${siteConfig.author}`;
+		const svg = await satori(ogMarkup(title, postDate), {
+			...ogOptions,
+			fonts: [...ogOptions.fonts, ...getCjkFonts(text)],
+		});
 		pngBuffer = await sharp(Buffer.from(svg)).png().toBuffer();
 		writeToCache(title, pubDate, pngBuffer);
 	}
