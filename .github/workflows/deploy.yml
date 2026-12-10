@@ -1,0 +1,53 @@
+# 部署到 GitHub Pages（Astro 官方流程：https://docs.astro.build/en/guides/deploy/github/）
+#
+# 首次使用前：仓库 Settings → Pages → Build and deployment → Source 选择「GitHub Actions」
+name: Deploy to GitHub Pages
+
+on:
+  # 推送到 master 分支时自动构建并部署
+  push:
+    branches: [master]
+  # 允许在 Actions 页面手动触发
+  workflow_dispatch:
+
+# 部署到 GitHub Pages 所需权限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只运行一个部署；不取消正在进行的部署，保证发布完整
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # 安装依赖、执行 `pnpm build`（含 postbuild：pagefind --site dist），并上传 dist/ 作为 Pages 产物
+      - name: Install, build, and upload site
+        uses: withastro/action@v6
+        with:
+          node-version: 24 # 与 .nvmrc 保持一致
+          package-manager: pnpm@12.26.0 # 与本地 pnpm 版本保持一致
+
+      # 确认 Pagefind 搜索索引已生成，否则让构建失败，不会发布缺少搜索功能的站点
+      - name: Verify Pagefind index
+        run: |
+          test -f dist/pagefind/pagefind.js || { echo "::error::未找到 dist/pagefind，搜索索引没有生成"; exit 1; }
+          echo "Pagefind index OK: $(ls dist/pagefind | wc -l) files"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

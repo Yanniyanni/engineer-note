@@ -1,0 +1,22 @@
+---
+import SocialList from "@/components/SocialList.astro";
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description: "关于我与这个站点",
+	title: "About",
+};
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-8">About</h1>
+	<!-- TODO: 替换为你的自我介绍 -->
+	<div class="prose prose-sm prose-cactus mb-8 max-w-none">
+		<p>你好，我是 Your Name，一名工程师。</p>
+		<ul>
+			<li><code>/posts</code>：成体系的技术长文与完整教程</li>
+			<li><code>/notes</code>：碎片备忘、TIL、踩坑记录</li>
+		</ul>
+	</div>
+	<SocialList />
+</PageLayout>

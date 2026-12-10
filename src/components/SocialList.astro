@@ -1,0 +1,35 @@
+---
+import { withBase } from "@/utils/url";
+
+/**
+ * 纯文本社交链接。TODO: 把占位地址替换为你自己的。
+ * isWebmention: 如需接入 webmention / IndieLogin，可给对应链接加上 rel="me authn"。
+ */
+const socialLinks: {
+	friendlyName: string;
+	isWebmention?: boolean;
+	link: string;
+}[] = [
+	{ friendlyName: "github", link: "https://github.com/username" },
+	{ friendlyName: "email", link: "mailto:you@example.com" },
+	{ friendlyName: "rss", link: "/rss.xml" },
+];
+---
+
+<ul class="text-muted flex flex-wrap gap-x-1" role="list">
+	{
+		socialLinks.map(({ friendlyName, isWebmention, link }, i) => (
+			<li>
+				{i > 0 && <span aria-hidden="true">/ </span>}
+				<a
+					class="hover:text-accent underline underline-offset-2"
+					href={withBase(link)}
+					rel={link.startsWith("http") ? `noreferrer${isWebmention ? " me authn" : ""}` : undefined}
+					target={link.startsWith("http") ? "_blank" : undefined}
+				>
+					{friendlyName}
+				</a>
+			</li>
+		))
+	}
+</ul>

@@ -1,0 +1,30 @@
+---
+import { getTaggedEntries, getUniqueTagsWithCount } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { withBase } from "@/utils/url";
+
+// [标签统计 note] 数据源同时包含 post 与 note，由 src/data/post.ts 的 TAGS_INCLUDE_NOTES 控制
+const allEntries = await getTaggedEntries();
+const allTags = getUniqueTagsWithCount(allEntries);
+
+const meta = {
+	description: "按标签浏览所有长文与备忘",
+	title: "All Tags",
+};
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-6">Tags</h1>
+	<ul class="space-y-2">
+		{
+			allTags.map(([tag, val]) => (
+				<li class="flex items-center gap-x-2">
+					<a class="cactus-link inline-block" href={withBase(`/tags/${tag}/`)} title={`查看标签 ${tag}`}>
+						&#35;{tag}
+					</a>
+					<span class="text-muted tabular-nums">({val})</span>
+				</li>
+			))
+		}
+	</ul>
+</PageLayout>
