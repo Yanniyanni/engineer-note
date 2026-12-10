@@ -6,7 +6,7 @@
 	--pf-border-focus: var(--color-accent-2);
 	--pf-outline-focus: var(--color-accent);
 	--pf-outline-offset: none;
-	--pf-font: var(--font-mono);
+	--pf-font: var(--font-serif);
 	--pf-text: var(--color-global-text);
 	--pf-text-secondary: var(--color-muted);
 	--pf-skeleton: var(--color-global-bg);
@@ -20,8 +20,8 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: calc(var(--spacing) * 9);
-	height: calc(var(--spacing) * 9);
+	width: calc(var(--spacing) * 8);
+	height: calc(var(--spacing) * 8);
 	padding: 8px;
 	accent-color: var(--color-accent);
 	border: 0;
@@ -38,8 +38,8 @@
 	}
 
 	.pf-trigger-icon {
-		width: calc(var(--spacing) * 7);
-		height: calc(var(--spacing) * 7);
+		width: calc(var(--spacing) * 4.5);
+		height: calc(var(--spacing) * 4.5);
 	}
 }
 

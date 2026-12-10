@@ -1,9 +1,10 @@
 ---
 import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import { Icon } from "astro-icon/components";
-import FormattedDate from "@/components/FormattedDate.astro";
+import PostItem from "@/components/blog/PostItem.astro";
+import NoteItem from "@/components/note/NoteItem.astro";
 import Pagination from "@/components/Paginator.astro";
+import SectionHead from "@/components/SectionHead.astro";
 import { getTaggedEntries, getTagMeta, getUniqueTags } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
@@ -26,7 +27,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { page } = Astro.props as Props;
+const { page } = Astro.props;
 const { tag } = Astro.params;
 const tagMeta = await getTagMeta(tag);
 
@@ -37,16 +38,20 @@ const meta = {
 	title: tagMeta?.data.title ?? `#${tag}`,
 };
 
+// [标签统计 note] 当前页的条目按类型拆成「文章」「备忘」两个区块；关闭统计后只会有文章
+const posts = page.data.filter((e) => e.collection === "post");
+const notes = page.data.filter((e) => e.collection === "note");
+
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
-			text: "← Previous",
+			text: "← 上一页",
 			url: page.url.prev,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
-			text: "Next →",
+			text: "下一页 →",
 			url: page.url.next,
 		},
 	}),
@@ -54,41 +59,52 @@ const paginationProps = {
 ---
 
 <PageLayout meta={meta}>
-	<nav class="mb-8" aria-label="Breadcrumbs">
-		<ul class="flex items-center">
-			<li class="flex items-center">
-				<a class="text-accent" href={withBase("/tags/")}>Tags</a>
-				<Icon aria-hidden="true" name="mdi:chevron-right" class="mx-1.5" />
+	<nav aria-label="Breadcrumbs" class="eyebrow mb-6">
+		<ol class="flex items-center gap-1.5">
+			<li>
+				<a class="hover:text-accent-2 transition-colors" href={withBase("/tags/")}>Tags</a>
 			</li>
-			<li aria-current="page" class=""><span aria-hidden="true">#</span>{tag}</li>
-		</ul>
+			<li aria-hidden="true">/</li>
+			<li aria-current="page">{tag}</li>
+		</ol>
 	</nav>
-	<h1 class="title">{tagMeta?.data.title ?? `#${tag}`}</h1>
-	<div class="prose prose-sm prose-cactus mb-16 max-w-none">
-		{tagMeta?.data.description && <p>{tagMeta.data.description}</p>}
-		{TagContent && <TagContent />}
-	</div>
-	<ul class="space-y-2">
-		{
-			page.data.map((entry) => (
-				<li class="grid gap-x-4 sm:grid-cols-[auto_1fr]">
-					<FormattedDate class="text-muted tabular-nums" date={entry.data.publishDate} />
-					<span>
-						{/* [标签统计 note] note 条目加 [note] 前缀并链接到 /notes/；关闭统计后这里只会出现 post */}
-						{entry.collection === "note" && <span class="text-muted">[note] </span>}
-						{entry.collection === "post" && entry.data.draft && (
-							<span class="text-red-500">(Draft) </span>
-						)}
-						<a
-							class="cactus-link"
-							href={withBase(`/${entry.collection === "note" ? "notes" : "posts"}/${entry.id}/`)}
-						>
-							{entry.data.title}
-						</a>
-					</span>
-				</li>
-			))
-		}
-	</ul>
+	<SectionHead heading="h1" eyebrow="Tag" title={tagMeta?.data.title ?? tag}>
+		{tagMeta?.data.description ?? `标签 ${tag} 下的全部内容，共 ${page.total} 篇。`}
+	</SectionHead>
+	{
+		TagContent && (
+			<div class="prose prose-cactus mb-8 max-w-none">
+				<TagContent />
+			</div>
+		)
+	}
+	{
+		posts.length > 0 && (
+			<section class="mb-12">
+				<h2 class="eyebrow border-border border-b pb-2">Writing · 长文</h2>
+				<ul role="list">
+					{posts.map((post) => (
+						<li>
+							<PostItem heading="h3" post={post} />
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+	{
+		notes.length > 0 && (
+			<section class="mb-12">
+				<h2 class="eyebrow border-border border-b pb-2">Notes · 备忘</h2>
+				<ul role="list">
+					{notes.map((note) => (
+						<li>
+							<NoteItem heading="h3" note={note} />
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
 	<Pagination {...paginationProps} />
 </PageLayout>

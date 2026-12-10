@@ -1,41 +1,40 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
-import { Icon } from "astro-icon/components";
-import Note from "@/components/note/Note.astro";
+import NoteItem from "@/components/note/NoteItem.astro";
 import Pagination from "@/components/Paginator.astro";
+import SectionHead from "@/components/SectionHead.astro";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 import { withBase } from "@/utils/url";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const MAX_NOTES_PER_PAGE = 10;
+	const MAX_NOTES_PER_PAGE = 20;
 	const allNotes = await getCollection("note");
 	return paginate(allNotes.sort(collectionDateSort), { pageSize: MAX_NOTES_PER_PAGE });
 }) satisfies GetStaticPaths;
 
 interface Props {
 	page: Page<CollectionEntry<"note">>;
-	uniqueTags: string[];
 }
 
 const { page } = Astro.props;
 
 const meta = {
-	description: "Read my collection of notes",
+	description: "碎片备忘、TIL 与踩坑记录",
 	title: "Notes",
 };
 
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
-			text: "← Previous Page",
+			text: "← 上一页",
 			url: page.url.prev,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
-			text: "Next Page →",
+			text: "下一页 →",
 			url: page.url.next,
 		},
 	}),
@@ -43,22 +42,18 @@ const paginationProps = {
 ---
 
 <PageLayout meta={meta}>
-	<section>
-		<h1 class="title mb-12 flex items-center gap-3">
-			Notes <a class="text-accent" href={withBase("/notes/rss.xml")} target="_blank">
-				<span class="sr-only">RSS feed</span>
-				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
-			</a>
-		</h1>
-		<ul class="mt-6 space-y-8 text-start">
-			{
-				page.data.map((note) => (
-					<li class="">
-						<Note note={note} as="h2" isPreview />
-					</li>
-				))
-			}
-		</ul>
-		<Pagination {...paginationProps} />
-	</section>
+	<SectionHead heading="h1" eyebrow="Notes" title="备忘">
+		碎片备忘、TIL 与踩坑记录，共 {page.total} 条。
+		<a class="cactus-link not-italic" href={withBase("/notes/rss.xml")} target="_blank">RSS</a>
+	</SectionHead>
+	<ul role="list">
+		{
+			page.data.map((note) => (
+				<li>
+					<NoteItem heading="h2" note={note} />
+				</li>
+			))
+		}
+	</ul>
+	<Pagination {...paginationProps} />
 </PageLayout>

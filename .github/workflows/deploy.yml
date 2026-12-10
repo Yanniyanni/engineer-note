@@ -34,6 +34,9 @@ jobs:
         with:
           node-version: 24 # 与 .nvmrc 保持一致
           package-manager: pnpm@12.26.0 # 与本地 pnpm 版本保持一致
+          # 关闭 Astro 构建缓存：缓存中的文章 HTML 不会随代码块样式等配置变化而失效，
+          # 会引用已不存在的旧 CSS 文件（导致代码高亮丢失）。站点不大，全量构建只多几秒
+          cache: false
 
       # 确认 Pagefind 搜索索引已生成，否则让构建失败，不会发布缺少搜索功能的站点
       - name: Verify Pagefind index

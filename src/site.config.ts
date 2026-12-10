@@ -11,15 +11,21 @@ export const siteConfig: SiteConfig = {
 	*/
 	title: "engineer-note",
 	// Used as both a meta property (src/components/BaseHead.astro L:31 + L:49) & the generated satori png (src/pages/og-image/[slug].png.ts)
-	author: "Your Name", // TODO: 替换为你的名字
+	author: "Yanni Li",
 	// Used as the default description meta property and webmanifest description
 	description: "技术长文与知识备忘录：代码、踩坑与沉淀。",
 	// HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
 	lang: "zh-CN",
 	// Meta property, found in src/components/BaseHead.astro L:42
 	ogLocale: "zh_CN",
-	// Determines whether to show the logo in the templates header
-	showLogo: false,
+	// 首页 Banner。TODO: 替换为你自己的介绍
+	hero: {
+		eyebrow: "Yanni Li",
+		title: "保持好奇，记录一切。",
+		subtitle: "代码、踩坑与沉淀——技术长文与知识备忘录。",
+		image: "/images/hero.jpg", // 背景图放在 public/images/ 下；删掉这一行则使用深色纯色背景
+		caption: "Above: city lights from orbit · Photo: NASA on Unsplash",
+	},
 	// Date.prototype.toLocaleDateString() parameters, found in src/utils/date.ts.
 	date: {
 		options: {
@@ -59,16 +65,17 @@ export const menuLinks: { path: string; title: string }[] = [
 // https://expressive-code.com/reference/configuration/
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	styleOverrides: {
-		borderRadius: "0",
+		borderRadius: "2px",
 		borderColor: "var(--color-border)",
-		codeFontFamily:
-			'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+		codeFontFamily: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 		codeFontSize: "0.875rem",
 		codeLineHeight: "1.7142857rem",
 		codePaddingInline: "1rem",
 		frames: {
 			frameBoxShadowCssValue: "none",
 		},
+		uiFontFamily: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+		uiFontSize: "0.8125rem",
 		uiLineHeight: "inherit",
 	},
 	themeCssSelector(theme, { styleVariants }) {

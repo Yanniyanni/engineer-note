@@ -10,6 +10,7 @@ Astro 通用开发说明见 @AGENTS.md。
 - `pnpm build`：构建到 `dist/`，并自动生成 Pagefind 搜索索引
 - `pnpm preview`：预览构建产物（可测试搜索）
 - `pnpm check`：类型检查 + Biome 检查
+- 本地改了样式或配置后页面显示异常（如代码高亮丢失）：先删除 `node_modules/.astro` 构建缓存再构建
 
 ## 1. 双轨归档原则
 
@@ -38,8 +39,14 @@ tags: ["frontend", "extension", "guide"]
 # updatedDate: "2026-12-11"           # 可选：有实质更新时填写
 # draft: true                         # 可选：草稿，生产构建不发布
 # pinned: true                        # 可选：置顶
+# coverImage:                         # 可选：封面图，列表卡片左侧与文章顶部展示
+#   src: "./cover.png"
+#   alt: "封面图描述"
 ---
 ```
+
+- `description` 会在列表卡片里显示两行，超出部分显示省略号，所以写成 1~2 句话的摘要
+- 带封面图的文章改用文件夹形式：`content/posts/<slug>/index.md` + `content/posts/<slug>/cover.png`（建议 16:9）。不带封面图时，卡片会用按文章生成的渐变色和主标签作为占位图
 
 ### note（`content/notes/*.md`）
 

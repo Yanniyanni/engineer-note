@@ -6,8 +6,20 @@ export interface SiteConfig {
 	description: string;
 	lang: string;
 	ogLocale: string;
-	showLogo: boolean;
 	title: string;
+	/** 首页 Banner */
+	hero: {
+		/** 小字眉标，显示在大标题上方 */
+		eyebrow: string;
+		/** 大标题，一般是你的名字 */
+		title: string;
+		/** 一句话介绍 */
+		subtitle: string;
+		/** 可选：背景图，放在 public/ 下，如 "/images/hero.jpg"；不填则使用深色纯色背景 */
+		image?: string;
+		/** 可选：Banner 下方的图片说明条 */
+		caption?: string;
+	};
 }
 
 export interface PaginationLink {

@@ -1,0 +1,37 @@
+---
+import { withBase } from "@/utils/url";
+
+interface Props {
+	tags: string[];
+	class?: string;
+	/** 最多显示几个，其余折叠为 +N；不传则全部显示 */
+	max?: number;
+}
+
+const { tags, class: className, max } = Astro.props;
+const shown = max ? tags.slice(0, max) : tags;
+const hidden = tags.length - shown.length;
+---
+
+{/* relative z-10：在「整条可点击」的列表项里，标签仍可单独点击 */}
+<ul class:list={["relative z-10 flex flex-wrap gap-1.5", className]} role="list">
+	{
+		shown.map((tag) => (
+			<li>
+				<a class="tag-box" data-pagefind-filter={`tag:${tag}`} href={withBase(`/tags/${tag}/`)}>
+					<span class="sr-only">查看标签</span>
+					{tag}
+				</a>
+			</li>
+		))
+	}
+	{
+		hidden > 0 && (
+			<li>
+				<span class="tag-box" title={tags.slice(shown.length).join(", ")}>
+					+{hidden}
+				</span>
+			</li>
+		)
+	}
+</ul>

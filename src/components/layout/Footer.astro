@@ -5,19 +5,19 @@ import { withBase } from "@/utils/url";
 const year = new Date().getFullYear();
 ---
 
-<footer
-	class="text-muted mt-auto flex w-full flex-col items-center justify-center gap-y-2 pt-20 pb-4 text-center align-top sm:flex-row sm:justify-between sm:text-xs"
->
-	<div class="me-0 sm:me-4">
-		&copy; {year} {siteConfig.author} · {siteConfig.title}
+<footer class="border-border mt-24 border-t">
+	<div
+		class="text-muted mx-auto flex max-w-[52rem] flex-col items-center gap-3 px-5 py-8 font-mono text-[11px] tracking-[0.12em] uppercase sm:flex-row sm:justify-between sm:px-8"
+	>
+		<div>&copy; {year} {siteConfig.author} · {siteConfig.title}</div>
+		<nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+			{
+				menuLinks.map((link) => (
+					<a class="hover:text-accent-2 transition-colors" href={withBase(link.path)}>
+						{link.title}
+					</a>
+				))
+			}
+		</nav>
 	</div>
-	<nav aria-label="Footer" class="sm:divide-muted flex gap-x-2 sm:gap-x-0 sm:divide-x">
-		{
-			menuLinks.map((link) => (
-				<a class="hover:text-global-text px-4 py-2 hover:underline sm:py-0" href={withBase(link.path)}>
-					{link.title}
-				</a>
-			))
-		}
-	</nav>
 </footer>
