@@ -24,7 +24,7 @@ import { expressiveCodeOptions, siteConfig } from "./src/site.config";
 // 最终访问地址 = SITE + BASE，例如 https://<username>.github.io/engineer-note/
 //
 // SITE：只写协议 + 域名，不带路径。
-//   TODO: 把 username 替换为你的 GitHub 用户名（或组织名）
+//   GitHub Pages 域名一律为小写
 //
 // BASE：仓库名，前面带 "/"，末尾不带 "/"。
 //   - 项目页（仓库名 engineer-note）       -> "/engineer-note"   ← 当前
@@ -34,7 +34,7 @@ import { expressiveCodeOptions, siteConfig } from "./src/site.config";
 //
 // 站内链接无需手写 base：组件里用 src/utils/url.ts 的 withBase()，
 // Markdown 正文中以 "/" 开头的链接由 satteriBaseLinksPlugin 自动补全。
-const SITE = "https://username.github.io";
+const SITE = "https://yanniyanni.github.io";
 const BASE = "/engineer-note";
 
 // https://astro.build/config
