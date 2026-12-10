@@ -9,13 +9,10 @@ import type { SiteMeta } from "@/types";
 
 interface Props {
 	meta: SiteMeta;
-	/** 导航栏是否透明叠加在页面顶部的通栏大图上（首页 Banner） */
-	overlayHeader?: boolean;
 }
 
 const {
 	meta: { articleDate, description = siteConfig.description, ogImage, title },
-	overlayHeader = false,
 } = Astro.props;
 ---
 
@@ -25,13 +22,11 @@ const {
 		<ThemeProvider />
 	</head>
 	<body
-		class="bg-global-bg text-global-text flex min-h-screen flex-col font-serif text-[16px] leading-relaxed font-normal antialiased sm:text-[17px]"
+		class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-3xl flex-col px-4 pt-16 font-mono text-sm font-normal antialiased sm:px-8"
 	>
 		<SkipLink />
-		<Header overlay={overlayHeader} />
-		{/* 通栏区域（如首页 Banner），不受内容宽度限制 */}
-		<slot name="hero" />
-		<main id="main" class="mx-auto w-full max-w-[52rem] grow px-5 pt-12 pb-8 sm:px-8 sm:pt-16">
+		<Header />
+		<main id="main">
 			<slot />
 		</main>
 		<Footer />

@@ -1,16 +1,14 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
-import PostItem from "@/components/blog/PostItem.astro";
-import NoteItem from "@/components/note/NoteItem.astro";
-import SectionHead from "@/components/SectionHead.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import SocialList from "@/components/SocialList.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
-import { siteConfig } from "@/site.config";
 import { collectionDateSort } from "@/utils/date";
 import { withBase } from "@/utils/url";
 
 // 最新长文
-const MAX_POSTS = 6;
+const MAX_POSTS = 10;
 const allPosts = await getAllPosts();
 const latestPosts = allPosts
 	.sort(collectionDateSort)
@@ -23,115 +21,45 @@ const latestNotes = allNotes
 	.sort(collectionDateSort)
 	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
 
-const { hero } = siteConfig;
-const heroImage = hero.image ? withBase(hero.image) : undefined;
-
-const heroLinks = [
-	{ text: "长文 ↓", href: "#writing" },
-	{ text: "备忘 ↓", href: "#notes" },
-	{ text: "关于 →", href: withBase("/about/") },
+const sections = [
+	{ title: "Posts", href: "/posts/", base: "/posts/", items: latestPosts },
+	{ title: "Notes", href: "/notes/", base: "/notes/", items: latestNotes },
 ];
 ---
 
-<PageLayout meta={{ title: "Home" }} overlayHeader>
-	{/* ─── 通栏 Banner：深色大图 + 左下角个人介绍 ─── */}
-	<section class="relative isolate flex min-h-[min(82vh,46rem)] items-end bg-[#0c0b0a] text-white" id="hero" slot="hero">
-		{
-			heroImage && (
-				<img
-					alt=""
-					class="absolute inset-0 -z-20 h-full w-full object-cover"
-					decoding="async"
-					fetchpriority="high"
-					src={heroImage}
-				/>
-			)
-		}
-		{/* 左下角加深，保证文字可读 */}
-		<div
-			aria-hidden="true"
-			class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.15)_55%,rgb(0_0_0/0.35))]"
-		>
-		</div>
-		<div class="mx-auto w-full max-w-[52rem] px-5 pt-32 pb-14 sm:px-8 sm:pb-20">
-			<p class="font-mono text-[11px] tracking-[0.2em] text-white/70 uppercase">{hero.eyebrow}</p>
-			<h1 class="mt-4 font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl">
-				{hero.title}
-			</h1>
-			<p class="mt-5 max-w-xl font-serif text-lg leading-relaxed text-white/80 sm:text-xl">
-				{hero.subtitle}
-			</p>
-			<nav aria-label="Hero" class="mt-8 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[13px]">
-				{
-					heroLinks.map((link, i) => (
-						<a
-							class:list={[
-								"pb-1 transition-colors hover:text-white",
-								i === 0 ? "border-b border-white text-white" : "text-white/70",
-							]}
-							href={link.href}
-						>
-							{link.text}
-						</a>
-					))
-				}
-			</nav>
-		</div>
+<PageLayout meta={{ title: "Home" }}>
+	<section>
+		<!-- TODO: 替换为你的个人简介 -->
+		<p class="mb-4">
+			你好，我是 <span class="text-accent-2 font-semibold">Your Name</span>。
+			这里是我的技术长文与知识备忘录：记录代码、踩坑与沉淀。
+		</p>
+		<SocialList />
 	</section>
 	{
-		hero.caption && (
-			<p
-				class="border-border text-muted border-b px-5 py-3 text-center font-mono text-[10px] tracking-[0.18em] uppercase sm:text-[11px]"
-				slot="hero"
-			>
-				{hero.caption}
-			</p>
-		)
+		sections.map(({ title, href, base, items }) => (
+			<section class="mt-14">
+				<h2 class="text-accent-2 mb-4 flex items-baseline justify-between font-semibold">
+					<span>## {title}</span>
+					<a class="text-muted hover:text-accent text-xs font-normal" href={withBase(href)}>
+						all &rarr;
+					</a>
+				</h2>
+				{items.length > 0 ? (
+					<ul class="space-y-2" role="list">
+						{items.map((entry) => (
+							<li class="grid gap-x-4 sm:grid-cols-[auto_1fr]">
+								<FormattedDate class="text-muted tabular-nums" date={entry.data.publishDate} />
+								<a class="cactus-link" href={withBase(`${base}${entry.id}/`)}>
+									{entry.data.title}
+								</a>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p class="text-muted">暂无内容。</p>
+				)}
+			</section>
+		))
 	}
-
-	{/* ─── 01 长文 ─── */}
-	<section class="scroll-mt-20" id="writing">
-		<SectionHead eyebrow="Writing" num="01" title="长文">
-			成体系的技术长文与完整教程：从零到一，可以照着做完的那种。
-		</SectionHead>
-		{
-			latestPosts.length > 0 ? (
-				<ul role="list">
-					{latestPosts.map((post) => (
-						<li>
-							<PostItem post={post} />
-						</li>
-					))}
-				</ul>
-			) : (
-				<p class="text-muted py-6">暂无文章。</p>
-			)
-		}
-		<a class="eyebrow hover:text-accent-2 mt-5 inline-block transition-colors" href={withBase("/posts/")}>
-			全部文章 →
-		</a>
-	</section>
-
-	{/* ─── 02 备忘 ─── */}
-	<section class="mt-20 scroll-mt-20" id="notes">
-		<SectionHead eyebrow="Notes" num="02" title="备忘">
-			碎片备忘、TIL 与踩坑记录：写下来，下次就不用再查一遍。
-		</SectionHead>
-		{
-			latestNotes.length > 0 ? (
-				<ul role="list">
-					{latestNotes.map((note) => (
-						<li>
-							<NoteItem note={note} />
-						</li>
-					))}
-				</ul>
-			) : (
-				<p class="text-muted py-6">暂无备忘。</p>
-			)
-		}
-		<a class="eyebrow hover:text-accent-2 mt-5 inline-block transition-colors" href={withBase("/notes/")}>
-			全部备忘 →
-		</a>
-	</section>
 </PageLayout>

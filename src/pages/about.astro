@@ -1,5 +1,4 @@
 ---
-import SectionHead from "@/components/SectionHead.astro";
 import SocialList from "@/components/SocialList.astro";
 import PageLayout from "@/layouts/Base.astro";
 
@@ -10,13 +9,13 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<SectionHead heading="h1" eyebrow="About" title="关于" />
+	<h1 class="title mb-8">About</h1>
 	<!-- TODO: 替换为你的自我介绍 -->
-	<div class="prose prose-cactus mt-8 mb-10 max-w-none">
-		<p>你好，我是 Yanni Li，一名工程师。</p>
+	<div class="prose prose-sm prose-cactus mb-8 max-w-none">
+		<p>你好，我是 Your Name，一名工程师。</p>
 		<ul>
-			<li><a href="../posts/">长文</a>：成体系的技术长文与完整教程</li>
-			<li><a href="../notes/">备忘</a>：碎片备忘、TIL、踩坑记录</li>
+			<li><code>/posts</code>：成体系的技术长文与完整教程</li>
+			<li><code>/notes</code>：碎片备忘、TIL、踩坑记录</li>
 		</ul>
 	</div>
 	<SocialList />

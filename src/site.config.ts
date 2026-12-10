@@ -18,14 +18,8 @@ export const siteConfig: SiteConfig = {
 	lang: "zh-CN",
 	// Meta property, found in src/components/BaseHead.astro L:42
 	ogLocale: "zh_CN",
-	// 首页 Banner。TODO: 替换为你自己的介绍
-	hero: {
-		eyebrow: "Yanni Li",
-		title: "保持好奇，记录一切。",
-		subtitle: "代码、踩坑与沉淀——技术长文与知识备忘录。",
-		image: "/images/hero.jpg", // 背景图放在 public/images/ 下；删掉这一行则使用深色纯色背景
-		caption: "Above: city lights from orbit · Photo: NASA on Unsplash",
-	},
+	// Determines whether to show the logo in the templates header
+	showLogo: false,
 	// Date.prototype.toLocaleDateString() parameters, found in src/utils/date.ts.
 	date: {
 		options: {
@@ -65,17 +59,16 @@ export const menuLinks: { path: string; title: string }[] = [
 // https://expressive-code.com/reference/configuration/
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	styleOverrides: {
-		borderRadius: "2px",
+		borderRadius: "0",
 		borderColor: "var(--color-border)",
-		codeFontFamily: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+		codeFontFamily:
+			'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
 		codeFontSize: "0.875rem",
 		codeLineHeight: "1.7142857rem",
 		codePaddingInline: "1rem",
 		frames: {
 			frameBoxShadowCssValue: "none",
 		},
-		uiFontFamily: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-		uiFontSize: "0.8125rem",
 		uiLineHeight: "inherit",
 	},
 	themeCssSelector(theme, { styleVariants }) {

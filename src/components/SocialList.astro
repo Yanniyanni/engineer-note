@@ -1,12 +1,6 @@
 ---
 import { withBase } from "@/utils/url";
 
-interface Props {
-	class?: string;
-}
-
-const { class: className } = Astro.props;
-
 /**
  * 纯文本社交链接。TODO: 把占位地址替换为你自己的。
  * isWebmention: 如需接入 webmention / IndieLogin，可给对应链接加上 rel="me authn"。
@@ -16,19 +10,19 @@ const socialLinks: {
 	isWebmention?: boolean;
 	link: string;
 }[] = [
-	{ friendlyName: "GitHub", link: "https://github.com/Yanniyanni" },
-	{ friendlyName: "Email", link: "mailto:you@example.com" },
-	{ friendlyName: "RSS", link: "/rss.xml" },
+	{ friendlyName: "github", link: "https://github.com/Yanniyanni" },
+	{ friendlyName: "email", link: "mailto:you@example.com" },
+	{ friendlyName: "rss", link: "/rss.xml" },
 ];
 ---
 
-{/* 颜色继承父元素（透明度 70%），在浅色背景与 Banner 背景图上都可读 */}
-<ul class:list={["flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs tracking-[0.12em] uppercase", className]} role="list">
+<ul class="text-muted flex flex-wrap gap-x-1" role="list">
 	{
-		socialLinks.map(({ friendlyName, isWebmention, link }) => (
+		socialLinks.map(({ friendlyName, isWebmention, link }, i) => (
 			<li>
+				{i > 0 && <span aria-hidden="true">/ </span>}
 				<a
-					class="decoration-border hover:decoration-current underline underline-offset-4 opacity-80 transition hover:opacity-100"
+					class="hover:text-accent underline underline-offset-2"
 					href={withBase(link)}
 					rel={link.startsWith("http") ? `noreferrer${isWebmention ? " me authn" : ""}` : undefined}
 					target={link.startsWith("http") ? "_blank" : undefined}

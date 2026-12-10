@@ -16,65 +16,54 @@
 @property --color-global-bg {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #f8f5ef;
+	initial-value: oklch(100% 0 0);
 }
 @property --color-global-text {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #24211c;
+	initial-value: oklch(18% 0 0);
 }
 @property --color-muted {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #6f695f;
+	initial-value: oklch(45% 0 0);
 }
 @property --color-link {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #24211c;
+	initial-value: oklch(48% 0.2 262);
 }
 @property --color-accent {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #9a3b26;
+	initial-value: oklch(48% 0.2 262);
 }
 @property --color-accent-2 {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #15130f;
+	initial-value: oklch(12% 0 0);
 }
 @property --color-quote {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #6f695f;
+	initial-value: oklch(45% 0 0);
 }
 @property --color-border {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: #dcd5c8;
-}
-@property --color-card {
-	syntax: "<color>";
-	inherits: true;
-	initial-value: #fffdf8;
+	initial-value: oklch(86% 0 0);
 }
 
 /* you could refactor below to use light-dark(), depending on your target audience */
 @theme {
-	/* 编辑排版风格：正文与标题用衬线体（英文 Source Serif 4 + 中文思源宋体），元信息用等宽体 */
-	--font-serif: "Source Serif 4 Variable", "Noto Serif SC Variable", "Songti SC", Georgia, serif;
-	--font-mono:
-		"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC",
-		"Microsoft YaHei", monospace;
-	--color-global-bg: #f8f5ef;
-	--color-global-text: #24211c;
-	--color-muted: #6f695f;
-	--color-link: #24211c;
-	--color-accent: #9a3b26;
-	--color-accent-2: #15130f;
-	--color-quote: #6f695f;
-	--color-border: #dcd5c8;
-	--color-card: #fffdf8;
+	--color-global-bg: oklch(100% 0 0);
+	--color-global-text: oklch(18% 0 0);
+	--color-muted: oklch(45% 0 0);
+	--color-link: oklch(48% 0.2 262);
+	--color-accent: oklch(48% 0.2 262);
+	--color-accent-2: oklch(12% 0 0);
+	--color-quote: oklch(45% 0 0);
+	--color-border: oklch(86% 0 0);
 }
 
 @layer base {
@@ -89,15 +78,14 @@
 
 		&[data-theme="dark"] {
 			color-scheme: dark;
-			--color-global-bg: #12110f;
-			--color-global-text: #e8e2d6;
-			--color-muted: #9d968a;
-			--color-link: #e8e2d6;
-			--color-accent: #e08a6d;
-			--color-accent-2: #f6f1e7;
-			--color-quote: #9d968a;
-			--color-border: #36332d;
-			--color-card: #1b1a17;
+			--color-global-bg: oklch(16% 0 0);
+			--color-global-text: oklch(92% 0 0);
+			--color-muted: oklch(74% 0 0);
+			--color-link: oklch(78% 0.12 250);
+			--color-accent: oklch(78% 0.12 250);
+			--color-accent-2: oklch(99% 0 0);
+			--color-quote: oklch(74% 0 0);
+			--color-border: oklch(34% 0 0);
 		}
 
 		--color-mode-transition-duration: 300ms;
@@ -111,8 +99,7 @@
 			--color-accent var(--color-mode-transition-duration) var(--color-mode-transition-easing),
 			--color-accent-2 var(--color-mode-transition-duration) var(--color-mode-transition-easing),
 			--color-quote var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-border var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-card var(--color-mode-transition-duration) var(--color-mode-transition-easing);
+			--color-border var(--color-mode-transition-duration) var(--color-mode-transition-easing);
 	}
 
 	:target {
@@ -141,39 +128,11 @@
 	@import "./components/github-card.css";
 
 	.cactus-link {
-		@apply decoration-border hover:decoration-accent-2 underline decoration-1 underline-offset-4 transition-colors;
+		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
 	}
 
-	/* 排除代码块：Expressive Code 的文件名标签也叫 .title */
-	.title:not(.expressive-code *) {
-		@apply text-accent-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl;
-	}
-
-	/* 等宽小字眉标：全大写 + 拉开字距，如 WRITING / 2026-12-10 */
-	.eyebrow {
-		@apply text-muted font-mono text-[11px] tracking-[0.18em] uppercase;
-	}
-
-	/* 区块标题：眉标 + 衬线大标题 + 右侧淡色大号编号 + 双线分隔 */
-	.section-head {
-		@apply border-accent-2 relative mb-6 border-b-[3px] border-double pb-3;
-		& h1,
-		& h2 {
-			@apply text-accent-2 mt-1 font-serif text-3xl font-semibold tracking-tight sm:text-4xl;
-		}
-	}
-	.section-num {
-		@apply text-border pointer-events-none absolute end-0 bottom-0 font-serif text-[5.5rem] leading-[0.8] font-light select-none sm:text-[7.5rem];
-	}
-
-	/* 区块导语：斜体衬线 */
-	.lede {
-		@apply text-muted max-w-2xl font-serif text-[17px] leading-relaxed italic;
-	}
-
-	/* 方框标签：等宽、全大写、细边框 */
-	.tag-box {
-		@apply border-border text-muted hover:border-accent-2 hover:text-accent-2 inline-block border px-1.5 py-px font-mono text-[10px] tracking-[0.08em] uppercase transition-colors;
+	.title {
+		@apply text-accent-2 text-2xl font-semibold;
 	}
 }
 
@@ -184,8 +143,7 @@
 	--tw-prose-code: var(--color-global-text);
 	--tw-prose-headings: var(--color-accent-2);
 	--tw-prose-hr: var(--color-border);
-	--tw-prose-links: var(--color-link);
-	--tw-prose-captions: var(--color-muted);
+	--tw-prose-links: var(--color-global-text);
 	--tw-prose-quotes: var(--color-quote);
 	--tw-prose-th-borders: var(--color-border);
 	--tw-prose-td-borders: var(--color-border);
